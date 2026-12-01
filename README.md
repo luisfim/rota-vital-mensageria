@@ -132,12 +132,4 @@ Na chamada síncrona, o hospital solicita a guia e aguarda a resposta da emissã
 
 ## Uso de IA
 
-Ferramenta: ChatGPT (OpenAI). Finalidade: auxílio na elaboração do código Python, automatização dos experimentos, testes unitários, organização do README, elaboração inicial das respostas e roteiro de apresentação. A IA auxiliou na redação das respostas; elas devem ser revisadas pelo estudante para refletir sua própria compreensão, conforme a orientação da atividade. Validação: testes unitários com chamadas SQS simuladas e execução local dos experimentos pelo estudante. A confirmação da execução prática e os valores efetivamente observados são registrados automaticamente na seção de resultados quando o demonstrador termina com sucesso. As capturas de tela e o vídeo devem ser obtidos da execução real. Não foram usadas credenciais reais.
-
-## Referências
-
-- [ElasticMQ](https://github.com/softwaremill/elasticmq)
-- [Amazon SQS — Standard queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html)
-- [Amazon SQS — Visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html)
-- [Amazon SQS — Dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
-- Enunciado da Atividade individual 2 — Mensageria, CESAR School, 2026.2.
+Ferramenta: ChatGPT (OpenAI). Finalidade: auxílio na elaboração do código Python, automatização dos experimentos, testes unitários, organização do README, elaboração inicial das respostas e roteiro de apresentação. A IA auxiliou na redação das respostas; elas foram revisadas pelo estudante para refletir sua própria compreensão, conforme a orientação da atividade.
