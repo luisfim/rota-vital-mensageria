@@ -1,0 +1,70 @@
+
+====================================================================
+EXPERIMENTO 2: 2 CONSUMIDOR(ES) | 2026-12-01T16:44:16
+====================================================================
+$ docker rm -f rota-vital-mensageria
+rota-vital-mensageria
+$ docker run -d --name rota-vital-mensageria -p 127.0.0.1:9324:9324 softwaremill/elasticmq-native
+1768fad1f4de35b889bc40becd1b84a72959fd48975ba98c7bb47664a0c49424
+$ docker ps --filter name=rota-vital-mensageria
+CONTAINER ID   IMAGE                           COMMAND                  CREATED                  STATUS                  PORTS                      NAMES
+1768fad1f4de   softwaremill/elasticmq-native   "/sbin/tini -- /opt/…"   Less than a second ago   Up Less than a second   127.0.0.1:9324->9324/tcp   rota-vital-mensageria
+Fila Standard: guias | QueueUrl: http://localhost:9324/000000000000/guias
+VisibilityTimeout confirmado pela API: 15 segundos
+$ python consumidor.py C1 --json (processo independente)
+$ python consumidor.py C2 --json (processo independente)
+16:44:17.934 [C1 PID=7187] consumidor pronto
+16:44:17.936 [C2 PID=7189] consumidor pronto
+$ /home/codespace/.python/current/bin/python3 produtor.py
+21 mensagens enviadas: 20 validas e 1 invalida.
+MessageId da invalida: 26557723-56ce-40a1-af40-d26cfcfc64ed
+16:44:18.477 [C1 PID=7187] GERADA G-R-001 (H-Recife)
+16:44:18.480 [C2 PID=7189] GERADA G-R-002 (H-Recife)
+16:44:18.481 [C1 PID=7187] ACK / DeleteMessage: G-R-001
+16:44:18.485 [C2 PID=7189] ACK / DeleteMessage: G-R-002
+16:44:18.685 [C1 PID=7187] GERADA G-R-003 (H-Recife)
+16:44:18.688 [C1 PID=7187] ACK / DeleteMessage: G-R-003
+16:44:18.689 [C2 PID=7189] GERADA G-R-004 (H-Recife)
+16:44:18.693 [C2 PID=7189] ACK / DeleteMessage: G-R-004
+16:44:18.892 [C1 PID=7187] GERADA G-R-005 (H-Recife)
+16:44:18.895 [C1 PID=7187] ACK / DeleteMessage: G-R-005
+16:44:18.896 [C2 PID=7189] GERADA G-R-006 (H-Recife)
+16:44:18.899 [C2 PID=7189] ACK / DeleteMessage: G-R-006
+16:44:19.098 [C1 PID=7187] GERADA G-R-007 (H-Recife)
+16:44:19.101 [C1 PID=7187] ACK / DeleteMessage: G-R-007
+16:44:19.102 [C2 PID=7189] GERADA G-R-008 (H-Recife)
+16:44:19.105 [C2 PID=7189] ACK / DeleteMessage: G-R-008
+16:44:19.303 [C1 PID=7187] GERADA G-R-009 (H-Recife)
+16:44:19.306 [C1 PID=7187] ACK / DeleteMessage: G-R-009
+16:44:19.309 [C2 PID=7189] GERADA G-R-010 (H-Recife)
+16:44:19.312 [C2 PID=7189] ACK / DeleteMessage: G-R-010
+16:44:19.508 [C1 PID=7187] GERADA G-R-011 (H-Recife)
+16:44:19.511 [C1 PID=7187] ACK / DeleteMessage: G-R-011
+16:44:19.514 [C2 PID=7189] GERADA G-R-012 (H-Recife)
+16:44:19.518 [C2 PID=7189] ACK / DeleteMessage: G-R-012
+16:44:19.713 [C1 PID=7187] GERADA G-R-013 (H-Recife)
+16:44:19.716 [C1 PID=7187] ACK / DeleteMessage: G-R-013
+16:44:19.720 [C2 PID=7189] GERADA G-R-014 (H-Recife)
+16:44:19.723 [C2 PID=7189] ACK / DeleteMessage: G-R-014
+16:44:19.918 [C1 PID=7187] GERADA G-R-015 (H-Recife)
+16:44:19.921 [C1 PID=7187] ACK / DeleteMessage: G-R-015
+16:44:19.926 [C2 PID=7189] GERADA G-R-016 (H-Recife)
+16:44:19.928 [C2 PID=7189] ACK / DeleteMessage: G-R-016
+16:44:20.123 [C1 PID=7187] GERADA G-R-017 (H-Recife)
+16:44:20.129 [C1 PID=7187] ACK / DeleteMessage: G-R-017
+16:44:20.130 [C2 PID=7189] GERADA G-R-018 (H-Recife)
+16:44:20.138 [C2 PID=7189] ACK / DeleteMessage: G-R-018
+16:44:20.338 [C1 PID=7187] GERADA G-R-019 (H-Recife)
+16:44:20.340 [C1 PID=7187] ACK / DeleteMessage: G-R-019
+16:44:20.343 [C1 PID=7187] FALHA: mensagem sem requisicaoId; sem ACK | ApproximateReceiveCount=1 | MessageId=26557723-56ce-40a1-af40-d26cfcfc64ed
+16:44:20.344 [C2 PID=7189] GERADA G-R-020 (H-Recife)
+16:44:20.347 [C2 PID=7189] ACK / DeleteMessage: G-R-020
+16:44:35.361 [C1 PID=7187] FALHA: mensagem sem requisicaoId; sem ACK | ApproximateReceiveCount=2 | MessageId=26557723-56ce-40a1-af40-d26cfcfc64ed
+
+RESUMO REAL:
+Guias unicas confirmadas: 20/20 | ACKs: 20
+Divisao das mensagens confirmadas: C1 (PID 7187): 10, C2 (PID 7189): 10
+Ordem de confirmacao: mantida
+Sequencia: R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013, R-014, R-015, R-016, R-017, R-018, R-019, R-020
+Mensagem invalida: 26557723-56ce-40a1-af40-d26cfcfc64ed
+ApproximateReceiveCount: [1, 2] | intervalo: 15.02 s

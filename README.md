@@ -72,7 +72,28 @@ Observe a reentrega. Para o segundo experimento, interrompa o consumidor e o con
 <!-- RESULTADOS_INICIO -->
 ### Resultados observados na execução local
 
-Pendente de execução. O comando `python executar.py` preenche esta seção com os resultados reais da demonstração; nenhuma contagem observada foi inventada.
+Registro gerado em 01/12/2026 às 16:44:35.
+
+**Experimento 1: 1 consumidor(es)**
+
+- Guias unicas confirmadas: 20/20 | ACKs: 20
+- Divisao das mensagens confirmadas: C1 (PID 6880): 20
+- Ordem de confirmacao: mantida
+- Sequencia: R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013, R-014, R-015, R-016, R-017, R-018, R-019, R-020
+- Mensagem invalida: 18be2ecb-1b92-4ffa-96a1-bf41277be527
+- ApproximateReceiveCount: [1, 2] | intervalo: 15.03 s
+
+**Experimento 2: 2 consumidor(es)**
+
+- Guias unicas confirmadas: 20/20 | ACKs: 20
+- Divisao das mensagens confirmadas: C1 (PID 7187): 10, C2 (PID 7189): 10
+- Ordem de confirmacao: mantida
+- Sequencia: R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013, R-014, R-015, R-016, R-017, R-018, R-019, R-020
+- Mensagem invalida: 26557723-56ce-40a1-af40-d26cfcfc64ed
+- ApproximateReceiveCount: [1, 2] | intervalo: 15.02 s
+
+Validação prática: os dois experimentos confirmaram as 20 requisições distintas; no segundo, ambos os processos confirmaram mensagens. A mesma mensagem inválida reapareceu com contador crescente. Os registros completos estão em `evidencias/`.
+
 <!-- RESULTADOS_FIM -->
 
 Os logs registram os comandos, os PIDs, a geração de cada guia, a confirmação (ACK), o MessageId da mensagem inválida, o `ApproximateReceiveCount` e o intervalo entre as falhas. Os prints de tela devem acompanhar os registros na pasta `evidencias/`.

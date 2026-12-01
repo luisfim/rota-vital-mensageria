@@ -1,0 +1,28 @@
+
+====================================================================
+DEMONSTRACAO CONCLUIDA - RESULTADOS REAIS
+====================================================================
+$ docker ps --filter name=rota-vital-mensageria
+CONTAINER ID   IMAGE                           COMMAND                  CREATED          STATUS          PORTS                      NAMES
+1768fad1f4de   softwaremill/elasticmq-native   "/sbin/tini -- /opt/…"   18 seconds ago   Up 18 seconds   127.0.0.1:9324->9324/tcp   rota-vital-mensageria
+Fila guias (Standard) | VisibilityTimeout: 15 segundos
+
+EXPERIMENTO 1:
+Guias unicas confirmadas: 20/20 | ACKs: 20
+Divisao das mensagens confirmadas: C1 (PID 6880): 20
+Ordem de confirmacao: mantida
+Sequencia: R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013, R-014, R-015, R-016, R-017, R-018, R-019, R-020
+Mensagem invalida: 18be2ecb-1b92-4ffa-96a1-bf41277be527
+ApproximateReceiveCount: [1, 2] | intervalo: 15.03 s
+
+EXPERIMENTO 2:
+Guias unicas confirmadas: 20/20 | ACKs: 20
+Divisao das mensagens confirmadas: C1 (PID 7187): 10, C2 (PID 7189): 10
+Ordem de confirmacao: mantida
+Sequencia: R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013, R-014, R-015, R-016, R-017, R-018, R-019, R-020
+Mensagem invalida: 26557723-56ce-40a1-af40-d26cfcfc64ed
+ApproximateReceiveCount: [1, 2] | intervalo: 15.02 s
+
+README atualizado automaticamente; registros salvos em evidencias/.
+Tire um print desta tela e dos logs dos experimentos. O container segue ativo.
+Para encerrar depois: docker rm -f rota-vital-mensageria

@@ -1,0 +1,66 @@
+
+====================================================================
+EXPERIMENTO 1: 1 CONSUMIDOR(ES) | 2026-12-01T16:43:54
+====================================================================
+$ docker run -d --name rota-vital-mensageria -p 127.0.0.1:9324:9324 softwaremill/elasticmq-native
+5c199a0ef6183616753c9e0d57ad6b4bcbb197d01dd0c268ecb3f4706ac7df0f
+$ docker ps --filter name=rota-vital-mensageria
+CONTAINER ID   IMAGE                           COMMAND                  CREATED        STATUS                  PORTS                      NAMES
+5c199a0ef618   softwaremill/elasticmq-native   "/sbin/tini -- /opt/…"   1 second ago   Up Less than a second   127.0.0.1:9324->9324/tcp   rota-vital-mensageria
+Fila Standard: guias | QueueUrl: http://localhost:9324/000000000000/guias
+VisibilityTimeout confirmado pela API: 15 segundos
+$ python consumidor.py C1 --json (processo independente)
+16:43:57.117 [C1 PID=6880] consumidor pronto
+$ /home/codespace/.python/current/bin/python3 produtor.py
+21 mensagens enviadas: 20 validas e 1 invalida.
+MessageId da invalida: 18be2ecb-1b92-4ffa-96a1-bf41277be527
+16:43:57.867 [C1 PID=6880] GERADA G-R-001 (H-Recife)
+16:43:57.872 [C1 PID=6880] ACK / DeleteMessage: G-R-001
+16:43:58.076 [C1 PID=6880] GERADA G-R-002 (H-Recife)
+16:43:58.081 [C1 PID=6880] ACK / DeleteMessage: G-R-002
+16:43:58.286 [C1 PID=6880] GERADA G-R-003 (H-Recife)
+16:43:58.296 [C1 PID=6880] ACK / DeleteMessage: G-R-003
+16:43:58.510 [C1 PID=6880] GERADA G-R-004 (H-Recife)
+16:43:58.513 [C1 PID=6880] ACK / DeleteMessage: G-R-004
+16:43:58.716 [C1 PID=6880] GERADA G-R-005 (H-Recife)
+16:43:58.729 [C1 PID=6880] ACK / DeleteMessage: G-R-005
+16:43:58.936 [C1 PID=6880] GERADA G-R-006 (H-Recife)
+16:43:58.951 [C1 PID=6880] ACK / DeleteMessage: G-R-006
+16:43:59.157 [C1 PID=6880] GERADA G-R-007 (H-Recife)
+16:43:59.161 [C1 PID=6880] ACK / DeleteMessage: G-R-007
+16:43:59.363 [C1 PID=6880] GERADA G-R-008 (H-Recife)
+16:43:59.366 [C1 PID=6880] ACK / DeleteMessage: G-R-008
+16:43:59.568 [C1 PID=6880] GERADA G-R-009 (H-Recife)
+16:43:59.573 [C1 PID=6880] ACK / DeleteMessage: G-R-009
+16:43:59.779 [C1 PID=6880] GERADA G-R-010 (H-Recife)
+16:43:59.784 [C1 PID=6880] ACK / DeleteMessage: G-R-010
+16:43:59.987 [C1 PID=6880] GERADA G-R-011 (H-Recife)
+16:43:59.990 [C1 PID=6880] ACK / DeleteMessage: G-R-011
+16:44:00.192 [C1 PID=6880] GERADA G-R-012 (H-Recife)
+16:44:00.195 [C1 PID=6880] ACK / DeleteMessage: G-R-012
+16:44:00.397 [C1 PID=6880] GERADA G-R-013 (H-Recife)
+16:44:00.400 [C1 PID=6880] ACK / DeleteMessage: G-R-013
+16:44:00.602 [C1 PID=6880] GERADA G-R-014 (H-Recife)
+16:44:00.606 [C1 PID=6880] ACK / DeleteMessage: G-R-014
+16:44:00.808 [C1 PID=6880] GERADA G-R-015 (H-Recife)
+16:44:00.810 [C1 PID=6880] ACK / DeleteMessage: G-R-015
+16:44:01.013 [C1 PID=6880] GERADA G-R-016 (H-Recife)
+16:44:01.015 [C1 PID=6880] ACK / DeleteMessage: G-R-016
+16:44:01.217 [C1 PID=6880] GERADA G-R-017 (H-Recife)
+16:44:01.220 [C1 PID=6880] ACK / DeleteMessage: G-R-017
+16:44:01.422 [C1 PID=6880] GERADA G-R-018 (H-Recife)
+16:44:01.425 [C1 PID=6880] ACK / DeleteMessage: G-R-018
+16:44:01.628 [C1 PID=6880] GERADA G-R-019 (H-Recife)
+16:44:01.630 [C1 PID=6880] ACK / DeleteMessage: G-R-019
+16:44:01.833 [C1 PID=6880] GERADA G-R-020 (H-Recife)
+16:44:01.835 [C1 PID=6880] ACK / DeleteMessage: G-R-020
+16:44:01.837 [C1 PID=6880] FALHA: mensagem sem requisicaoId; sem ACK | ApproximateReceiveCount=1 | MessageId=18be2ecb-1b92-4ffa-96a1-bf41277be527
+16:44:16.863 [C1 PID=6880] FALHA: mensagem sem requisicaoId; sem ACK | ApproximateReceiveCount=2 | MessageId=18be2ecb-1b92-4ffa-96a1-bf41277be527
+
+RESUMO REAL:
+Guias unicas confirmadas: 20/20 | ACKs: 20
+Divisao das mensagens confirmadas: C1 (PID 6880): 20
+Ordem de confirmacao: mantida
+Sequencia: R-001, R-002, R-003, R-004, R-005, R-006, R-007, R-008, R-009, R-010, R-011, R-012, R-013, R-014, R-015, R-016, R-017, R-018, R-019, R-020
+Mensagem invalida: 18be2ecb-1b92-4ffa-96a1-bf41277be527
+ApproximateReceiveCount: [1, 2] | intervalo: 15.03 s
